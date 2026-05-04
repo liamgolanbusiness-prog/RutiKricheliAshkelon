@@ -363,6 +363,7 @@ button { font: inherit; cursor: pointer; }
   transform-origin: top center;
   animation: pop .35s var(--easing);
 }
+.mobile[hidden] { display: none; }
 .mobile a {
   padding: 14px 16px;
   border-radius: var(--r-sm);
@@ -1223,6 +1224,7 @@ button { font: inherit; cursor: pointer; }
   .nav__links { display: inline-flex; }
   .nav__cta { display: inline-flex; align-items: center; }
   .nav__toggle { display: none; }
+  .mobile { display: none; }
 
   .cards { grid-template-columns: repeat(3, 1fr); }
   .why__grid { grid-template-columns: repeat(4, 1fr); }
