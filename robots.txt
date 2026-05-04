@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rutikriheli-cosmetics.co.il/sitemap.xml
