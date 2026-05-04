@@ -410,6 +410,9 @@ button { font: inherit; cursor: pointer; }
   position: relative;
   padding: 56px var(--gutter) 100px;
   overflow: hidden;
+  /* clip-path reliably clips 3D-transformed descendants in WebKit
+     where overflow:hidden alone does not. */
+  clip-path: inset(0);
   isolation: isolate;
 }
 
@@ -560,6 +563,8 @@ button { font: inherit; cursor: pointer; }
   aspect-ratio: 4 / 5;
   max-width: 460px;
   margin-inline: auto;
+  /* clip 3D card translates that escape WebKit's overflow on small viewports */
+  overflow: hidden;
 }
 .stack {
   position: absolute;
@@ -1131,6 +1136,9 @@ button { font: inherit; cursor: pointer; }
 
 /* ============================================================
    FLOATING WHATSAPP
+   Pulse uses box-shadow rings (paint-only, no layout overflow)
+   instead of a scaled element — fixes a horizontal-scroll bug on
+   small phones where the scaled child rendered past the viewport.
    ============================================================ */
 .whatsapp {
   position: fixed;
@@ -1144,26 +1152,42 @@ button { font: inherit; cursor: pointer; }
   background: #25d366;
   color: white;
   border-radius: 999px;
-  box-shadow: 0 14px 30px -8px rgba(37,211,102,.55), 0 6px 12px rgba(0,0,0,.1);
-  transition: transform .35s var(--easing), box-shadow .35s var(--easing);
+  box-shadow:
+    0 14px 30px -8px rgba(37,211,102,.55),
+    0 6px 12px rgba(0,0,0,.1),
+    0 0 0 0 rgba(37,211,102,.5);
+  transition: transform .35s var(--easing), color .25s;
+  animation: wa-pulse 2.4s ease-out infinite;
+  max-width: calc(100vw - 44px);
 }
 .whatsapp:hover {
   transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 24px 40px -8px rgba(37,211,102,.65), 0 6px 12px rgba(0,0,0,.15);
   color: white;
+  animation: none;
+  box-shadow:
+    0 24px 40px -8px rgba(37,211,102,.65),
+    0 6px 12px rgba(0,0,0,.15);
 }
-.whatsapp__pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #25d366;
-  animation: pulse 2.4s ease-out infinite;
-  z-index: -1;
-}
-@keyframes pulse {
-  0% { transform: scale(.95); opacity: .7; }
-  70% { transform: scale(1.4); opacity: 0; }
-  100% { transform: scale(1.4); opacity: 0; }
+.whatsapp__pulse { display: none; }
+@keyframes wa-pulse {
+  0% {
+    box-shadow:
+      0 14px 30px -8px rgba(37,211,102,.55),
+      0 6px 12px rgba(0,0,0,.1),
+      0 0 0 0 rgba(37,211,102,.5);
+  }
+  70% {
+    box-shadow:
+      0 14px 30px -8px rgba(37,211,102,.55),
+      0 6px 12px rgba(0,0,0,.1),
+      0 0 0 18px rgba(37,211,102,0);
+  }
+  100% {
+    box-shadow:
+      0 14px 30px -8px rgba(37,211,102,.55),
+      0 6px 12px rgba(0,0,0,.1),
+      0 0 0 0 rgba(37,211,102,0);
+  }
 }
 .whatsapp__label {
   font-size: .9rem;
