@@ -51,6 +51,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -66,9 +68,20 @@ body {
     radial-gradient(900px 500px at -10% 30%, rgba(232,201,192,.18), transparent 60%),
     radial-gradient(900px 500px at 50% 110%, rgba(107,45,62,.06), transparent 60%);
   overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Defense in depth: clip any 3D-transformed or absolutely-positioned
+   decorative children that escape their nominal box on RTL/mobile.
+   (Excluded: .nav — sticky + clip would also clip its dropdown.) */
+.about, .services, .testimonials, .contact, .footer {
+  overflow-x: clip;
+}
+
+img, svg, video { max-width: 100%; }
 
 img, svg { display: block; max-width: 100%; }
 
@@ -161,6 +174,8 @@ button { font: inherit; cursor: pointer; }
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--wine-dark);
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .h2 em {
   font-family: var(--italic);
@@ -411,17 +426,20 @@ button { font: inherit; cursor: pointer; }
   margin: 0 0 28px;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(2.8rem, 11vw, 6.5rem);
+  font-size: clamp(2.3rem, 11vw, 6.5rem);
   line-height: .95;
   letter-spacing: -0.025em;
   color: var(--wine-dark);
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .hero__line {
   display: block;
   position: relative;
+  max-width: 100%;
 }
 .hero__line:nth-child(2) {
-  margin-inline-start: clamp(20px, 8vw, 80px);
+  margin-inline-start: clamp(8px, 6vw, 80px);
 }
 .hero__line em {
   font-family: var(--italic);
